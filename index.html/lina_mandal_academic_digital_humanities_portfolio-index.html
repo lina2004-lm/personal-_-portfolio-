@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lina Mandal — Digital Humanities, Literature &amp; Science Portfolio</title>
+  <style>
+    /* ==========================================================================
+       11. SAY HELLO — MINIMALIST CORRESPONDENCE SECTION
+       ========================================================================== */
+    .hello-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hello-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hello-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 48ch;
+    }
+
+    .hello-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hello-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: var(--transition);
+    }
+
+    .hello-link-row:hover {
+      border-color: var(--border-strong);
+      transform: translateX(3px);
+    }
+
+    .hello-link-main {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hello-bullet {
+      font-family: var(--font-mono);
+      color: var(--ray-emerald);
+      font-weight: 700;
+    }
+
+    .hello-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 72px;
+    }
+
+    .mini-copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .mini-copy-btn:hover {
+      color: var(--ray-emerald);
+      border-color: var(--ray-emerald);
+    }
+
+    /* ==========================================================================
+       12. FOOTER & TOAST NOTIFICATION
+       ========================================================================== */
+    :root {
+      --bg-canvas: #080A10;
+      --bg-surface: #0F131E;
+      --bg-surface-elevated: #151A29;
+      --bg-glass: rgba(15, 19, 30, 0.8);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #F3F4F8;
+      --text-secondary: #A3ACC2;
+      --text-muted: #6C768F;
+      --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+
+      /* Spectral Accents */
+      --accent-emerald: #10B981;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.12);
+      --accent-cobalt: #3B82F6;
+      --accent-cobalt-bg: rgba(59, 130, 246, 0.12);
+      --accent-crimson: #F43F5E;
+      --accent-crimson-bg: rgba(244, 63, 94, 0.12);
+      --accent-gold: #F59E0B;
+      --accent-gold-bg: rgba(245, 158, 11, 0.12);
+
+      /* Typography */
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Daylight Folio Theme */
+    [data-theme="light"] {
+      --bg-canvas: #FBFBF8;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #F4F3EE;
+      --bg-glass: rgba(251, 251, 248, 0.88);
+      --border-hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --shadow-card: 0 18px 40px -15px rgba(15, 23, 42, 0.08);
+
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+      --accent-cobalt: #2563EB;
+      --accent-cobalt-bg: rgba(37, 99, 235, 0.1);
+      --accent-crimson: #E11D48;
+      --accent-crimson-bg: rgba(225, 29, 72, 0.1);
+      --accent-gold: #D97706;
+      --accent-gold-bg: rgba(217, 119, 6, 0.1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.07), transparent 42%),
+        radial-gradient(circle at 75% 80%, rgba(245, 158, 11, 0.06), transparent 45%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       3. FLOATING GLASSMORPHIC TOP NAVIGATION PILL BAR
+       ========================================================================== */
+    .nav-wrapper {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 1140px;
+      padding: 0.6rem 1rem;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--accent-cobalt), var(--accent-emerald));
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-elevated);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-elevated);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. BENTO GRID HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hero-main {
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 0.6rem;
+    }
+
+    .gradient-spectrum {
+      background: linear-gradient(95deg, var(--accent-emerald), var(--accent-cobalt), var(--accent-gold), var(--accent-crimson));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 1rem;
+      max-width: 60ch;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .core-areas-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .area-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* Right Top Card: Portrait Uploader + Optical Monogram Emblem */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .portrait-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .avatar-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+      background: var(--bg-surface-elevated);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .upload-label:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .emblem-box {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.03), transparent 70%);
+      border: 1px solid var(--border-hairline);
+      padding: 0.5rem;
+    }
+
+    /* Right Bottom Card: Interactive Terminal (chamber.sh) */
+    .terminal-card {
+      background: #06080D;
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.6rem;
+    }
+
+    .traffic-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .traffic-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94A3B8;
+    }
+
+    .terminal-commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .cmd-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #CBD5E1;
+      transition: var(--transition);
+    }
+
+    .cmd-chip:hover, .cmd-chip.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10B981;
+      color: #6EE7B7;
+    }
+
+    .terminal-output {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #A7F3D0;
+      min-height: 108px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       5. SHARED SECTION HEADERS
+       ========================================================================== */
+    .section-block {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 58ch;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       6. LEADERSHIP & INTERDISCIPLINARY PROJECTS (SECTION 01)
+       ========================================================================== */
+    .projects-bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.65rem;
+      font-weight: 600;
+    }
+
+    .badge-emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+    .badge-cobalt { background: var(--accent-cobalt-bg); color: var(--accent-cobalt); }
+    .badge-gold { background: var(--accent-gold-bg); color: var(--accent-gold); }
+    .badge-crimson { background: var(--accent-crimson-bg); color: var(--accent-crimson); }
+
+    .project-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       7. EDITORIAL & DIGITAL HUMANITIES EXPERIENCE (SECTION 02)
+       ========================================================================== */
+    .attribution-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-lg);
+      background: var(--accent-gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .role-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.7rem;
+    }
+
+    .role-org {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .role-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .role-card ul {
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* ==========================================================================
+       8. FILTERABLE MASTER CV LEDGER (SECTION 03 — ALL 16 VERIFIED WORKS)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ledger-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .ledger-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .ledger-main {
+      max-width: 78ch;
+    }
+
+    .ledger-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.58rem;
+      border-radius: 5px;
+      margin-right: 0.5rem;
+      font-weight: 700;
+    }
+
+    .tag-pub { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+    .tag-forth { background: var(--accent-gold-bg); color: var(--accent-gold); }
+    .tag-conf { background: var(--accent-cobalt-bg); color: var(--accent-cobalt); }
+    .tag-essay { background: var(--accent-crimson-bg); color: var(--accent-crimson); }
+
+    .ledger-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-top: 0.35rem;
+    }
+
+    .ledger-venue {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .ledger-abstract {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-style: italic;
+    }
+
+    .copy-cite-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .copy-cite-btn:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       9. SCHOLARSHIPS, CERTIFICATIONS & COMPETENCIES MATRIX (SECTION 04)
+       ========================================================================== */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cred-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.65rem;
+    }
+
+    .cred-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      margin-bottom: 1rem;
+    }
+
+    .award-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .award-list li {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+    }
+
+    .award-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .award-title {
+      font-weight: 600;
+      display: block;
+    }
+
+    .award-sub {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .competency-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .matrix-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: 1.45rem;
+    }
+
+    .matrix-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--accent-cobalt);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .matrix-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       10. COLD-EMAIL CORRESPONDENCE BUILDER (SECTION 05)
+       ========================================================================== */
+    .commission-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.75rem;
+    }
+
+    .scope-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .scope-btn {
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-hairline);
+      transition: var(--transition);
+    }
+
+    .scope-btn.active {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+    }
+
+    .scope-btn strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .scope-btn span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .pitch-preview-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pitch-textarea {
+      width: 100%;
+      min-height: 235px;
+      padding: 1.15rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .pitch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       11. FOOTER & TOAST
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 2.5rem 0 3.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .bento-hero,
+      .wave-detail-panel,
+      .projects-bento,
+      .roles-grid,
+      .credentials-grid,
+      .hello-card {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .status-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop"></div>
+
+  <!-- FLOATING GLASSMORPHIC TOP NAV BAR -->
+  <div class="nav-wrapper">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <div class="brand-cluster">
+        <a href="#top" class="monogram" title="Lina Mandal">LM</a>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Open for Research, Editorial &amp; Writing Commissions</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#chamber">Chamber</a>
+        <a href="#original-work">Original Work</a>
+        <a href="#institutional-roles">Institutional Roles</a>
+        <a href="#ledger">Master CV Ledger</a>
+        <a href="#say-hello">Say Hello</a>
+      </div>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Dark Chamber or Daylight Folio">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">Daylight Folio</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="top" class="container">
+    <!-- ======================================================================
+         HERO: ASYMMETRIC VERCEL BENTO GRID (100% MASTER CV VERIFIED)
+         ====================================================================== -->
+    <section class="hero-section">
+      <div class="bento-hero">
+        <!-- Left Main Card -->
+        <article class="bento-card hero-main">
+          <div>
+            <span class="eyebrow">Department of English · Jadavpur University · Kolkata, India</span>
+            <h1 class="hero-title">
+              Lina Mandal — <span class="gradient-spectrum">Digital Humanities, Literature &amp; Science</span>
+            </h1>
+            <p class="hero-subtitle">
+              Final-year undergraduate student of <strong>Bachelor of Arts (Honours) in English</strong> at <strong>Jadavpur University</strong> (2023 – Present) specializing in <strong>literature and science</strong>, <strong>feminist epistemology</strong>, <strong>digital humanities</strong>, and <strong>intellectual history</strong>. Experienced in archival curation, peer-reviewed scholarly publishing, international conference presentations, and editorial leadership focused on histories of knowledge, cultural transmission, and vernacular digital infrastructures.
+            </p>
+
+            <div class="core-areas-list" aria-label="Core Research Areas">
+              <span class="area-chip">Literature &amp; Science</span>
+              <span class="area-chip">Feminist Epistemology</span>
+              <span class="area-chip">Medical Humanities</span>
+              <span class="area-chip">Digital Humanities</span>
+              <span class="area-chip">Metaphilosophy &amp; Archive Theory</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#say-hello" class="btn-primary">Say Hello &rarr;</a>
+            <button type="button" class="btn-secondary" id="copyOrcidBtn" title="Copy ORCID ID">
+              ORCID: 0009-0007-9892-9932 ⧉
+            </button>
+            <a href="https://orcid.org/0009-0007-9892-9932" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              Verify ORCID ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Right Top Card: Portrait Uploader + Optical Emblem -->
+        <article class="bento-card profile-card">
+          <div class="profile-top">
+            <div class="portrait-cluster">
+              <div class="avatar-ring" id="avatarFrame" title="Lina Mandal">LM</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.96rem;">Lina Mandal</div>
+                <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary);">
+                  linamandal2004@gmail.com · +91 7872421354
+                </div>
+              </div>
+            </div>
+            <label for="portraitInput" class="upload-label">+ Add Photo</label>
+            <input type="file" id="portraitInput" accept="image/*" style="display: none;" />
+          </div>
+
+          <div class="emblem-box">
+            <svg viewBox="0 0 460 140" width="100%" height="auto" role="img" aria-label="Optical prism and interdisciplinary research lines">
+              <defs>
+                <linearGradient id="beamIn" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#64748B" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="prismFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
+                  <stop offset="50%" stop-color="#10B981" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.22" />
+                </linearGradient>
+              </defs>
+
+              <line x1="18" y1="74" x2="155" y2="74" stroke="url(#beamIn)" stroke-width="3.5" stroke-linecap="round" />
+              <text x="20" y="62" fill="#94A3B8" font-family="monospace" font-size="8.5">ARCHIVAL &amp; TEXTUAL INQUIRY</text>
+
+              <polygon points="185,18 138,122 232,122" fill="url(#prismFill)" stroke="#94A3B8" stroke-width="1.3" />
+              <circle cx="185" cy="70" r="3" fill="#F8FAFC" />
+
+              <line x1="204" y1="58" x2="438" y2="20" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round" />
+              <text x="282" y="18" fill="#60A5FA" font-family="monospace" font-size="8.5">LITERATURE &amp; SCIENCE</text>
+
+              <line x1="211" y1="69" x2="438" y2="54" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" />
+              <text x="282" y="50" fill="#34D399" font-family="monospace" font-size="8.5">DIGITAL HUMANITIES</text>
+
+              <line x1="217" y1="81" x2="438" y2="90" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" />
+              <text x="282" y="85" fill="#FBBF24" font-family="monospace" font-size="8.5">METAPHILOSOPHY &amp; ARCHIVE</text>
+
+              <line x1="224" y1="93" x2="438" y2="124" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round" />
+              <text x="282" y="120" fill="#FB7185" font-family="monospace" font-size="8.5">FEMINIST &amp; MEDICAL HUMANITIES</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Right Bottom Card: Interactive Terminal (chamber.sh) -->
+        <article class="bento-card terminal-card">
+          <div class="terminal-topbar">
+            <div class="traffic-dots">
+              <span style="background: #EF4444;"></span>
+              <span style="background: #F59E0B;"></span>
+              <span style="background: #10B981;"></span>
+            </div>
+            <span class="terminal-title">lina@jadavpur:~/chamber.sh</span>
+          </div>
+
+          <div class="terminal-commands" role="group" aria-label="Terminal preset commands">
+            <button type="button" class="cmd-chip active" data-cmd="whoami">$ whoami</button>
+            <button type="button" class="cmd-chip" data-cmd="lens">$ research --areas</button>
+            <button type="button" class="cmd-chip" data-cmd="orcid">$ orcid --verify</button>
+            <button type="button" class="cmd-chip" data-cmd="contact">$ contact --info</button>
+          </div>
+
+          <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         01 / LEADERSHIP & INTERDISCIPLINARY PROJECTS (MASTER CV VERIFIED)
+         ====================================================================== -->
+    <section id="projects" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-index">01 / Leadership &amp; Interdisciplinary Projects</span>
+          <h2 class="section-title">Led Research, Audio Accessibility &amp; Innovation Projects</h2>
+        </div>
+        <p class="section-desc">
+          Interdisciplinary academic, editorial, and international team leadership initiatives verified on my Master CV.
+        </p>
+      </div>
+
+      <div class="projects-bento">
+        <article class="project-card">
+          <div>
+            <span class="project-badge badge-emerald">Audio Editor · Accessibility Production</span>
+            <h3>Arden Shakespeare Accessibility Audiobook Project (Team শব্দকল্পদ্রুম)</h3>
+            <p>
+              Produced accessible audio editions of scholarly introductions to <em>Hamlet</em>, <em>As You Like It</em>, <em>Richard III</em>, and <em>Selected Sonnets</em> to expand equitable academic access.
+            </p>
+          </div>
+          <div class="project-meta">2024 · Course: Literature and Disability (Supervised by Dr. Ishan Chakraborty, Jadavpur University)</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-badge badge-cobalt">Team Leader · International Innovation Program</span>
+            <h3>Fireflies Project — Moonshot Pirates</h3>
+            <p>
+              Led a multinational, interdisciplinary team across time zones to design material-based, sustainable frameworks mitigating urban light pollution.
+            </p>
+          </div>
+          <div class="project-meta">July 2025 · Moonshot Pirates International Innovation Program</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-badge badge-gold">Team Leader &amp; Research Compiler</span>
+            <h3>"The Introduction of the Railway as a National Network Builder"</h3>
+            <p>
+              Directed archival research synthesis examining infrastructural connectivity and historical transformation for South Asian Literature and Culture.
+            </p>
+          </div>
+          <div class="project-meta">2025 · Supervised by Dr. Kaustav Bakshi, Department of English, Jadavpur University</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-badge badge-crimson">Music Editor · Intermedial Production</span>
+            <h3>Course Music Video Project (Literature and Other Arts)</h3>
+            <p>
+              Edited musical score and intermedial synchronization bridging literary analysis and audio-visual composition.
+            </p>
+          </div>
+          <div class="project-meta">2026 · Supervised by Dr. Kaustav Bakshi, Department of English, Jadavpur University</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02 / EDITORIAL & DIGITAL HUMANITIES EXPERIENCE (CLEAR ATTRIBUTION)
+         ====================================================================== -->
+    <section id="experience" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-index">02 / Editorial &amp; Digital Humanities Experience</span>
+          <h2 class="section-title">Institutional Archival &amp; Editorial Leadership</h2>
+        </div>
+        <p class="section-desc">
+          Editorial supervision, lexical encoding, and metadata engineering inside flagship Jadavpur University Digital Humanities projects.
+        </p>
+      </div>
+
+      <div class="attribution-banner" role="note">
+        <strong style="font-family: var(--font-mono); color: var(--accent-gold);">[ROLE ATTRIBUTION]</strong>
+        <span>
+          <em>Shakespeare in Bengal</em> and <em>Shabdakalpa</em> are institutional Digital Humanities initiatives hosted at Jadavpur University to which I contributed as Editorial Head and Archival &amp; Lexicographical Intern, respectively.
+        </span>
+      </div>
+
+      <div class="roles-grid">
+        <article class="role-card">
+          <span class="role-org">Global Shakespeare Project · Jadavpur University · Oct 2025 – Present</span>
+          <h3>Editorial Head, <em>Shakespeare in Bengal</em></h3>
+          <ul>
+            <li>Lead and supervise a student editorial team conducting archival research on the reception and adaptation of Shakespeare in Bengal.</li>
+            <li>Enforce scholarly accuracy, editorial standards, and metadata consistency across the project's digital platform.</li>
+            <li>Coordinate archival sourcing, bibliographic documentation, and curation of digital humanities resources.</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <span class="role-org">Jadavpur University (India's First Digital Historical Dictionary Project) · July 2025</span>
+          <h3>Archival &amp; Lexicographical Intern, <em>Shabdakalpa</em> Project</h3>
+          <ul>
+            <li>Executed archival transcription, lexical data structuring, and metadata tagging for historical Bengali sources under faculty supervision.</li>
+            <li>Contributed to building searchable digital entries designed for open-access scholarly and public consultation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03 / MASTER CV PUBLICATIONS, PRESENTATIONS & ESSAYS LEDGER (16 ITEMS)
+         ====================================================================== -->
+    <section id="ledger" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-index">03 / Verifiable Scholarly Record</span>
+          <h2 class="section-title">Publications, Conference Talks &amp; Public Humanities</h2>
+        </div>
+        <p class="section-desc">
+          All 16 peer-reviewed articles, forthcoming chapters, conference papers, and published essays listed on my Master CV (ORCID: <code>0009-0007-9892-9932</code>).
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter scholarly record">
+        <button type="button" class="filter-btn active" data-filter="all">All Records (16)</button>
+        <button type="button" class="filter-btn" data-filter="pub">Peer-Reviewed (4)</button>
+        <button type="button" class="filter-btn" data-filter="forth">Forthcoming &amp; Under Review (4)</button>
+        <button type="button" class="filter-btn" data-filter="conf">Conferences &amp; Talks (6)</button>
+        <button type="button" class="filter-btn" data-filter="essay">Public Humanities (2)</button>
+      </div>
+
+      <div class="ledger-list" id="ledgerList"></div>
+    </section>
+
+    <!-- ======================================================================
+         04 / SCHOLARSHIPS, CERTIFICATIONS & COMPETENCIES MATRIX
+         ====================================================================== -->
+    <section id="credentials" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-index">04 / Honours, Training &amp; Capabilities</span>
+          <h2 class="section-title">Scholarships, Certifications &amp; Core Competencies</h2>
+        </div>
+      </div>
+
+      <div class="credentials-grid">
+        <div class="cred-box">
+          <h3>Scholarships, Honours &amp; Awards</h3>
+          <ul class="award-list">
+            <li>
+              <span class="award-title">Reliance Foundation Undergraduate Scholar (2023–2027)</span>
+              <span class="award-sub">National merit-cum-means scholarship for undergraduate excellence.</span>
+            </li>
+            <li>
+              <span class="award-title">Tata AIA Paras Scholar (2023–2027)</span>
+              <span class="award-sub">Multi-year academic fellowship award.</span>
+            </li>
+            <li>
+              <span class="award-title">Yuva Unstoppable Scholar (2023–2027)</span>
+              <span class="award-sub">Merit scholarship supporting higher education.</span>
+            </li>
+            <li>
+              <span class="award-title">Silver Medal, International Creative Writing Competition — Monomousumi (2025)</span>
+              <span class="award-sub">International creative nonfiction recognition.</span>
+            </li>
+            <li>
+              <span class="award-title">Keep India Smiling Foundational Scholar (2021–2023)</span>
+              <span class="award-sub">Colgate-Palmolive India educational grant.</span>
+            </li>
+            <li>
+              <span class="award-title">National Means-cum-Merit Scholarship (NMMSE) Scholar (2019–2022)</span>
+              <span class="award-sub">Ministry of Education, Government of India.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cred-box">
+          <h3>Education &amp; Certified Academic Training</h3>
+          <ul class="award-list">
+            <li>
+              <span class="award-title">Bachelor of Arts (Honours) in English — Jadavpur University</span>
+              <span class="award-sub">2023 – Present (Final Year) · Kolkata, India</span>
+            </li>
+            <li>
+              <span class="award-title">Introduction to Academic Writing — O.P. Jindal Global University (12 July 2026)</span>
+              <span class="award-sub">Skills Gained: Academic writing, research design, literature review, and dissertation structuring.</span>
+            </li>
+            <li>
+              <span class="award-title">Grammar and Punctuation — University of California, Irvine (11 July 2026)</span>
+              <span class="award-sub">Skills Gained: Advanced grammar, punctuation, sentence structure, and academic writing mechanics.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="competency-matrix">
+        <div class="matrix-card">
+          <span class="matrix-label">Research &amp; Editorial</span>
+          <p>
+            Academic Copy-Editing, Peer-Review Preparation (MLA, Chicago, Bloomsbury/De Gruyter Styles), Archival Transcription, Literature Reviews, Metadata Tagging &amp; Digital Curation.
+          </p>
+        </div>
+
+        <div class="matrix-card">
+          <span class="matrix-label">Media &amp; Digital Tools</span>
+          <p>
+            Audio Editing &amp; Accessibility Production, Music Synchronization, Digital Cultural Mapping, Lexical Database Structuring.
+          </p>
+        </div>
+
+        <div class="matrix-card">
+          <span class="matrix-label">Languages</span>
+          <p>
+            <strong>Bengali</strong> (Native), <strong>English</strong> (Fluent — Academic &amp; Professional), <strong>Hindi</strong> (Fluent), <strong>French</strong> (Certificate-level), <strong>Sanskrit</strong> (Reading &amp; Writing).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05 / SAY HELLO — CONVERSATIONAL CORRESPONDENCE
+         ====================================================================== -->
+    <section id="say-hello" class="section-block">
+      <div class="hello-card">
+        <div>
+          <span class="section-index">05 / Correspondence</span>
+          <h2 class="hello-heading">Say hello</h2>
+          <p class="hello-lead">
+            For invited talks, digital humanities collaborations, editorial projects, or writing in Bengali and English, write to me. The cha is on me.
+          </p>
+        </div>
+
+        <ul class="hello-links" aria-label="Direct contact links">
+          <li class="hello-link-row">
+            <a href="mailto:linamandal2004@gmail.com" class="hello-link-main">
+              <span class="hello-bullet">-</span>
+              <span class="hello-label">Email</span>
+              <span>linamandal2004@gmail.com</span>
+            </a>
+            <button type="button" class="mini-copy-btn" data-copy="linamandal2004@gmail.com" data-msg="Email copied">Copy</button>
+          </li>
+
+          <li class="hello-link-row">
+            <a href="tel:+917872421354" class="hello-link-main">
+              <span class="hello-bullet">-</span>
+              <span class="hello-label">Mobile</span>
+              <span>+91 7872421354</span>
+            </a>
+            <button type="button" class="mini-copy-btn" data-copy="+91 7872421354" data-msg="Mobile number copied">Copy</button>
+          </li>
+
+          <li class="hello-link-row">
+            <a href="https://orcid.org/0009-0007-9892-9932" target="_blank" rel="noopener noreferrer" class="hello-link-main">
+              <span class="hello-bullet">-</span>
+              <span class="hello-label">ORCID</span>
+              <span>0009-0007-9892-9932 ↗</span>
+            </a>
+            <button type="button" class="mini-copy-btn" data-copy="https://orcid.org/0009-0007-9892-9932" data-msg="ORCID URL copied">Copy</button>
+          </li>
+
+          <li class="hello-link-row">
+            <a href="https://linamandal.vercel.app" target="_blank" rel="noopener noreferrer" class="hello-link-main">
+              <span class="hello-bullet">-</span>
+              <span class="hello-label">Website</span>
+              <span>linamandal.vercel.app ↗</span>
+            </a>
+            <button type="button" class="mini-copy-btn" data-copy="https://linamandal.vercel.app" data-msg="Website URL copied">Copy</button>
+          </li>
+
+          <li class="hello-link-row">
+            <a href="https://www.linkedin.com/in/lina-m-9ab700435" target="_blank" rel="noopener noreferrer" class="hello-link-main">
+              <span class="hello-bullet">-</span>
+              <span class="hello-label">LinkedIn</span>
+              <span>linkedin.com/in/lina-m-9ab700435 ↗</span>
+            </a>
+            <button type="button" class="mini-copy-btn" data-copy="https://www.linkedin.com/in/lina-m-9ab700435" data-msg="LinkedIn URL copied">Copy</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Lina Mandal</strong> · Department of English, Jadavpur University, Kolkata, India
+      </div>
+      <div>
+        ORCID: <a href="https://orcid.org/0009-0007-9892-9932" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">0009-0007-9892-9932</a> · <a href="https://www.linkedin.com/in/lina-m-9ab700435" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. TOAST NOTIFICATION & CLIPBOARD HELPER
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (err) {
+          showToast("Press Ctrl/Cmd+C to copy");
+        }
+        document.body.removeChild(temp);
+      }
+
+      document.querySelectorAll(".mini-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy");
+          const msg = btn.getAttribute("data-msg") || "Copied to clipboard";
+          if (val) copyText(val, msg);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. DARK CHAMBER / DAYLIGHT FOLIO THEME TOGGLE
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", nextTheme);
+        themeIcon.textContent = nextTheme === "dark" ? "☀" : "☾";
+        themeLabel.textContent = nextTheme === "dark" ? "Daylight Folio" : "Dark Chamber";
+      });
+
+      /* ----------------------------------------------------------------------
+         3. PORTRAIT UPLOADER & ORCID COPY
+         ---------------------------------------------------------------------- */
+      const portraitInput = document.getElementById("portraitInput");
+      const avatarFrame = document.getElementById("avatarFrame");
+
+      portraitInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          avatarFrame.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = ev.target.result;
+          img.alt = "Lina Mandal Portrait";
+          avatarFrame.appendChild(img);
+          showToast("Portrait updated in frame");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("copyOrcidBtn").addEventListener("click", () => {
+        copyText("https://orcid.org/0009-0007-9892-9932", "ORCID URL copied to clipboard");
+      });
+
+      /* ----------------------------------------------------------------------
+         4. INTERACTIVE TERMINAL (chamber.sh)
+         ---------------------------------------------------------------------- */
+      const terminalData = {
+        whoami:
+          "> NAME: Lina Mandal | BA (Hons) in English, Jadavpur University (2023 – Present)\n" +
+          "> LOCATION: Department of English, Jadavpur University, Kolkata, India\n" +
+          "> FOCUS: Literature & Science, Feminist Epistemology, Digital Humanities, Intellectual History",
+        lens:
+          "> CORE_AREAS:\n" +
+          "  [1] Literature and Science      [2] Feminist Epistemology\n" +
+          "  [3] Medical Humanities          [4] Digital Humanities\n" +
+          "  [5] Metaphilosophy & Archive Theory",
+        orcid:
+          "> ORCID: 0009-0007-9892-9932 (https://orcid.org/0009-0007-9892-9932)\n" +
+          "> PEER_REVIEWED: 4 published (Eliva Press, Creativitas, The Literary Scientist, Dialogist)\n" +
+          "> FORTHCOMING: Bloomsbury (2027), Peter Lang (2027), MDPI, De Gruyter Brill\n" +
+          "> CONFERENCES: MDPI Philosophies, LSE CPNSS, RKMRC Narendrapur, Amity Bengaluru, JU",
+        contact:
+          "> EMAIL:    linamandal2004@gmail.com\n" +
+          "> MOBILE:   +91 7872421354\n" +
+          "> ORCID:    https://orcid.org/0009-0007-9892-9932\n" +
+          "> WEBSITE:  https://linamandal.vercel.app\n" +
+          "> LINKEDIN: https://www.linkedin.com/in/lina-m-9ab700435"
+      };
+
+      const terminalOutput = document.getElementById("terminalOutput");
+      const cmdChips = document.querySelectorAll(".cmd-chip");
+      let typeInterval = null;
+
+      function runTerminalCommand(key) {
+        const text = terminalData[key] || "";
+        clearInterval(typeInterval);
+        terminalOutput.textContent = "";
+        let idx = 0;
+        typeInterval = setInterval(() => {
+          terminalOutput.textContent += text.charAt(idx);
+          idx++;
+          if (idx >= text.length) clearInterval(typeInterval);
+        }, 12);
+      }
+
+      cmdChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          cmdChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          runTerminalCommand(chip.getAttribute("data-cmd"));
+        });
+      });
+
+      runTerminalCommand("whoami");
+
+      /* ----------------------------------------------------------------------
+         5. MASTER CV PUBLICATIONS, TALKS & ESSAYS LEDGER (ALL 16 ITEMS)
+         ---------------------------------------------------------------------- */
+      const ledgerItems = [
+        {
+          type: "pub",
+          badge: "Peer-Reviewed Book Chapter",
+          badgeClass: "tag-pub",
+          title: '"Can the Body Be Both Invisible and Watched? Contradictions of Body Politics in Paka Dhaner Gaan (Harvest Song)."',
+          venue: "Body Politics in Literature: Gender, Sexuality, Power and Marginalisation, edited by Dr. P. Rajini, Eliva Press, 2026, pp. 67–76. ISBN: 978-99993-5-592-6.",
+          abstract: "",
+          cite: 'Mandal, Lina. "Can the Body Be Both Invisible and Watched? Contradictions of Body Politics in Paka Dhaner Gaan (Harvest Song)." Body Politics in Literature: Gender, Sexuality, Power and Marginalisation, edited by Dr. P. Rajini, Eliva Press, 2026, pp. 67-76. ISBN: 978-99993-5-592-6.'
+        },
+        {
+          type: "pub",
+          badge: "Peer-Reviewed Journal Article",
+          badgeClass: "tag-pub",
+          title: '"Why the Tree of Life? From Cosmological World Trees to Darwin\'s Branching Evolution."',
+          venue: "Creativitas: Critical Explorations in Literary Studies. ISSN: 3048-8575 · DOI: 10.5281/zenodo.24272528",
+          abstract: "",
+          cite: 'Mandal, Lina. "Why the Tree of Life? From Cosmological World Trees to Darwin\'s Branching Evolution." Creativitas: Critical Explorations in Literary Studies. ISSN: 3048-8575. DOI: 10.5281/zenodo.24272528'
+        },
+        {
+          type: "pub",
+          badge: "Peer-Reviewed Journal Article",
+          badgeClass: "tag-pub",
+          title: '"What Did She Know About Transformation That We Don\'t? Re-reading Morgan le Fay as a Scientist in Medieval Literature."',
+          venue: "The Literary Scientist, vol. 1, no. 3, 2025. E-ISSN: 3048-7366 · DOI: 10.5281/zenodo.1082328",
+          abstract: "",
+          cite: 'Mandal, Lina. "What Did She Know About Transformation That We Don\'t? Re-reading Morgan le Fay as a Scientist in Medieval Literature." The Literary Scientist, vol. 1, no. 3, 2025. E-ISSN: 3048-7366. DOI: 10.5281/zenodo.1082328'
+        },
+        {
+          type: "pub",
+          badge: "Peer-Reviewed Journal Article",
+          badgeClass: "tag-pub",
+          title: '"Buried in History, Silence in Texts: The Erasure of Women Healers from Memory."',
+          venue: "Dialogist, Kannur University. E-ISSN: 2583-1836 · journal.kannuruniversity.ac.in/Dialogist",
+          abstract: "",
+          cite: 'Mandal, Lina. "Buried in History, Silence in Texts: The Erasure of Women Healers from Memory." Dialogist, Kannur University. E-ISSN: 2583-1836. journal.kannuruniversity.ac.in/Dialogist'
+        },
+        {
+          type: "forth",
+          badge: "Forthcoming · Bloomsbury Publishing",
+          badgeClass: "tag-forth",
+          title: '"Unfinishedness as Archival Integrity: Shabdakalpa and Digital Cultural Memory in Bengali."',
+          venue: "Edited volume on Digital Humanities, Bloomsbury Publishing (Manuscript submitted for peer review; expected 2027).",
+          abstract: "",
+          cite: 'Mandal, Lina. "Unfinishedness as Archival Integrity: Shabdakalpa and Digital Cultural Memory in Bengali." Edited volume on Digital Humanities, Bloomsbury Publishing (Manuscript submitted for peer review; expected 2027).'
+        },
+        {
+          type: "forth",
+          badge: "Forthcoming · Peter Lang",
+          badgeClass: "tag-forth",
+          title: '"The Horror of Failed Disappearance: Spectral Persistence and Patriarchal Secrecy in Bluebeard."',
+          venue: "Edited volume (Vol. 2), Peter Lang (Manuscript submitted for peer review; expected 2027).",
+          abstract: "",
+          cite: 'Mandal, Lina. "The Horror of Failed Disappearance: Spectral Persistence and Patriarchal Secrecy in Bluebeard." Edited volume (Vol. 2), Peter Lang (Manuscript submitted for peer review; expected 2027).'
+        },
+        {
+          type: "forth",
+          badge: "Proceedings · MDPI",
+          badgeClass: "tag-forth",
+          title: '"From Epistemic Integration to Conceptual Intelligibility: A Metaphilosophical Account of Philosophical Unity."',
+          venue: "Proceedings, MDPI (Extended conference proceedings paper in preparation; submission due Dec 2026).",
+          abstract: "",
+          cite: 'Mandal, Lina. "From Epistemic Integration to Conceptual Intelligibility: A Metaphilosophical Account of Philosophical Unity." Proceedings, MDPI (Extended conference proceedings paper in preparation; submission due Dec 2026).'
+        },
+        {
+          type: "forth",
+          badge: "Proposal · De Gruyter Brill",
+          badgeClass: "tag-forth",
+          title: '"Do Scientific Laws Explain Reality? On Laws, Models, and the Limits of Explanation."',
+          venue: "LSE CPNSS Edited Volume, De Gruyter Brill (Proposal submitted).",
+          abstract: "",
+          cite: 'Mandal, Lina. "Do Scientific Laws Explain Reality? On Laws, Models, and the Limits of Explanation." LSE CPNSS Edited Volume, De Gruyter Brill (Proposal submitted).'
+        },
+        {
+          type: "conf",
+          badge: "Oral Contribution · 26–30 Oct 2026",
+          badgeClass: "tag-conf",
+          title: '"From Epistemic Integration to Conceptual Intelligibility: A Metaphilosophical Account of Philosophical Unity"',
+          venue: "2nd International Online Conference of the Journal Philosophies (SciForum/MDPI)",
+          abstract: "Proposes conceptual intelligibility as a metaphilosophical framework for making heterogeneous modes of inquiry mutually interpretable while preserving methodological autonomy.",
+          cite: 'Mandal, Lina. "From Epistemic Integration to Conceptual Intelligibility: A Metaphilosophical Account of Philosophical Unity." 2nd International Online Conference of the Journal Philosophies (SciForum/MDPI), 26-30 Oct 2026.'
+        },
+        {
+          type: "conf",
+          badge: "Poster Flash Talk · 14–15 Sep 2026",
+          badgeClass: "tag-conf",
+          title: '"Do Scientific Laws Explain Reality? On Laws, Models, and the Limits of Explanation"',
+          venue: "LSE CPNSS Workshop: New Directions in Law-Based Explanations in the Sciences, London School of Economics",
+          abstract: "Examines how explanatory force in science is mediated by models, idealisation, isolation, and scale-dependent applicability.",
+          cite: 'Mandal, Lina. "Do Scientific Laws Explain Reality? On Laws, Models, and the Limits of Explanation." LSE CPNSS Workshop: New Directions in Law-Based Explanations in the Sciences, London School of Economics, 14-15 Sep 2026.'
+        },
+        {
+          type: "conf",
+          badge: "Conference Presentation · 18 Jul 2026",
+          badgeClass: "tag-conf",
+          title: '"Unfinishedness as Archival Integrity: Shabdakalpa and Digital Cultural Memory in Bengali"',
+          venue: "Platform Bengali / Bhashascope International Hybrid Conference, RKMRC Narendrapur",
+          abstract: "Introduces 'unfinishedness as archival integrity' to theorize born-digital vernacular dictionaries as open, human-computer collaborative infrastructures.",
+          cite: 'Mandal, Lina. "Unfinishedness as Archival Integrity: Shabdakalpa and Digital Cultural Memory in Bengali." Platform Bengali / Bhashascope International Hybrid Conference, RKMRC Narendrapur, 18 Jul 2026.'
+        },
+        {
+          type: "conf",
+          badge: "Conference Presentation · 24–25 Jun 2026",
+          badgeClass: "tag-conf",
+          title: '"The Horror of Failed Disappearance: Spectral Persistence and Patriarchal Secrecy in Bluebeard"',
+          venue: "International Conference on The Horror of Horrors, Amity University Bengaluru",
+          abstract: "Develops the concept of failed disappearance through Gothic studies, hauntology, archive theory, and feminist criticism (Foucault, Derrida, Freud, Gordon).",
+          cite: 'Mandal, Lina. "The Horror of Failed Disappearance: Spectral Persistence and Patriarchal Secrecy in Bluebeard." International Conference on The Horror of Horrors, Amity University Bengaluru, 24-25 Jun 2026.'
+        },
+        {
+          type: "conf",
+          badge: "Conference Presentation · 27 Mar 2026",
+          badgeClass: "tag-conf",
+          title: '"All the Bengal\'s a Stage: Reconstructing Shakespearean Reception through Digital Mapping"',
+          venue: "Shakespeare in Bengal Conference, Jadavpur University, Kolkata",
+          abstract: "Proposes metadata-driven cultural mapping across literary, theatrical, and pedagogical networks in colonial and postcolonial Bengal.",
+          cite: 'Mandal, Lina. "All the Bengal\'s a Stage: Reconstructing Shakespearean Reception through Digital Mapping." Shakespeare in Bengal Conference, Jadavpur University, Kolkata, 27 Mar 2026.'
+        },
+        {
+          type: "conf",
+          badge: "Conference Presentation · 28 Feb 2025",
+          badgeClass: "tag-conf",
+          title: '"What Did She Know About Transformation That We Don\'t?"',
+          venue: "DMMS Student Conference, Jadavpur University, Kolkata",
+          abstract: "Reinterprets Morgan le Fay as an early scientific thinker via history of knowledge systems and feminist epistemology.",
+          cite: 'Mandal, Lina. "What Did She Know About Transformation That We Don\'t?" DMMS Student Conference, Jadavpur University, Kolkata, 28 Feb 2025.'
+        },
+        {
+          type: "essay",
+          badge: "Public Humanities · 2025",
+          badgeClass: "tag-essay",
+          title: '"Top Ten Visions: How Dreams Became Discoveries."',
+          venue: "Monomousumi, 2025 · monomousumi.com/top-ten-visions-how-dreams-became-discoveries",
+          abstract: "",
+          cite: 'Mandal, Lina. "Top Ten Visions: How Dreams Became Discoveries." Monomousumi, 2025. monomousumi.com/top-ten-visions-how-dreams-became-discoveries'
+        },
+        {
+          type: "essay",
+          badge: "Public Humanities · 2025",
+          badgeClass: "tag-essay",
+          title: '"Farming as Freedom: Proton Estates as a New Model for Organic Farming and Agrarian Justice."',
+          venue: "Monomousumi, 2025 · monomousumi.com/farming-as-freedom-proton-estates",
+          abstract: "",
+          cite: 'Mandal, Lina. "Farming as Freedom: Proton Estates as a New Model for Organic Farming and Agrarian Justice." Monomousumi, 2025. monomousumi.com/farming-as-freedom-proton-estates'
+        }
+      ];
+
+      const ledgerListEl = document.getElementById("ledgerList");
+
+      function renderLedger(filter) {
+        ledgerListEl.innerHTML = "";
+        ledgerItems.forEach((item) => {
+          if (filter !== "all" && item.type !== filter) return;
+          const row = document.createElement("article");
+          row.className = "ledger-item";
+          const abstractHtml = item.abstract ? `<div class="ledger-abstract">${item.abstract}</div>` : "";
+          row.innerHTML = `
+            <div class="ledger-main">
+              <div><span class="ledger-tag ${item.badgeClass}">${item.badge}</span></div>
+              <div class="ledger-title">${item.title}</div>
+              <div class="ledger-venue">${item.venue}</div>
+              ${abstractHtml}
+            </div>
+            <button type="button" class="copy-cite-btn">Copy Citation ⧉</button>
+          `;
+          row.querySelector(".copy-cite-btn").addEventListener("click", () => {
+            copyText(item.cite, "Formatted citation copied");
+          });
+          ledgerListEl.appendChild(row);
+        });
+      }
+
+      renderLedger("all");
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderLedger(btn.getAttribute("data-filter"));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SAY HELLO QUICK COPY HANDLERS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".mini-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const textToCopy = btn.getAttribute("data-copy");
+          const msg = btn.getAttribute("data-msg") || "Copied to clipboard";
+          if (textToCopy) {
+            copyText(textToCopy, msg);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
